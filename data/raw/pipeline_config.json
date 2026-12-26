@@ -1,0 +1,88 @@
+{
+  "platform": "NorthStar Retail Analytics - Reliability Platform",
+  "environment": "local_demo_sandbox",
+  "source_paths": {
+    "pipeline_runs": "data/raw/pipeline_runs.csv",
+    "pipeline_tasks": "data/raw/pipeline_tasks.csv",
+    "pipeline_logs": "data/raw/pipeline_logs.csv",
+    "orders_batch": "data/raw/orders_batch.csv",
+    "orders_batch_retry_target": "data/raw/orders_batch_retry_target.csv",
+    "orders_batch_drifted": "data/raw/orders_batch_drifted.csv",
+    "orders_batch_late": "data/raw/orders_batch_late.csv",
+    "orders_batch_dq": "data/raw/orders_batch_dq.csv",
+    "payments_batch": "data/raw/payments_batch.csv",
+    "inventory_snapshot": "data/raw/inventory_snapshot.csv",
+    "data_quality_results": "data/raw/data_quality_results.csv",
+    "schema_contract": "data/raw/schema_contract.json"
+  },
+  "expected_thresholds": {
+    "max_dq_failure_rate_pct": 2.0,
+    "max_reconciliation_variance_usd": 50.0,
+    "max_duplicate_rows": 0,
+    "max_partial_load_gap": 0,
+    "max_late_arrival_pct": 5.0
+  },
+  "retry_limit": 2,
+  "watermarks": {
+    "orders_incremental": "2026-12-25T00:00:00Z"
+  },
+  "allowed_recovery_operations": [
+    "staging_table_safe_restart",
+    "idempotent_deduplicate_by_order_id",
+    "quarantine_payment_exceptions",
+    "schema_mapping_adapter_staging",
+    "controlled_watermark_backfill",
+    "quarantine_invalid_dq_rows"
+  ],
+  "disallowed_automated_operations": [
+    "DROP_TABLE",
+    "TRUNCATE_PRODUCTION",
+    "DELETE_RAW_SOURCE_FILES",
+    "FULL_HISTORY_RELOAD_UNAPPROVED",
+    "DIRECT_AI_SQL_EXECUTION"
+  ],
+  "pipeline_dag": {
+    "stages": [
+      {
+        "id": "extract",
+        "label": "Extract Raw Batches",
+        "depends_on": []
+      },
+      {
+        "id": "validate",
+        "label": "Schema & DQ Validate",
+        "depends_on": [
+          "extract"
+        ]
+      },
+      {
+        "id": "transform",
+        "label": "Transform & Enrich",
+        "depends_on": [
+          "validate"
+        ]
+      },
+      {
+        "id": "load",
+        "label": "Load Staging/Target",
+        "depends_on": [
+          "transform"
+        ]
+      },
+      {
+        "id": "reconcile",
+        "label": "Orders-Payments Reconcile",
+        "depends_on": [
+          "load"
+        ]
+      },
+      {
+        "id": "publish_dashboard",
+        "label": "Publish Management KPIs",
+        "depends_on": [
+          "reconcile"
+        ]
+      }
+    ]
+  }
+}

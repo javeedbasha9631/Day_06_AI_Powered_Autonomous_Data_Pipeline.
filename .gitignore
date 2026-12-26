@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.env
+.venv/
+venv/
+env/
+.pytest_cache/
+*.log
+.DS_Store
+Thumbs.db
+data/reliability.db
+data/reliability.db-journal
+data/reliability.db-shm
+data/reliability.db-wal
+# Keep sample recovery artifacts visible, ignore temp scratch
+data/recovery/*.tmp

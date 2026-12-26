@@ -1,0 +1,16 @@
+timestamp,run_id,stage,severity,error_code,message
+2026-12-26T01:04:12Z,RUN-20261226-00,load,INFO,OK,Inventory snapshot loaded cleanly (200 rows across 4 warehouses).
+2026-12-26T02:02:10Z,RUN-20261226-01,extract,INFO,OK,Extracted 500 records from orders_batch.csv (BATCH-ORD-101).
+2026-12-26T02:05:58Z,RUN-20261226-01,load,ERROR,DB_CONN_RESET,Connection reset by peer during chunk 4/5 commit at row 320 of 500.
+2026-12-26T02:06:45Z,RUN-20261226-01,load,CRITICAL,PARTIAL_BATCH_LOAD,"Job FAILED after load stage: 320 rows committed to target, 180 rows missing."
+2026-12-26T02:34:20Z,RUN-20261226-02,load,WARN,LOAD_TIMEOUT_RETRY,Gateway timeout after write ACK; retry attempt 1 triggered for BATCH-ORD-102 without idempotency key.
+2026-12-26T02:38:55Z,RUN-20261226-02,load,ERROR,DUPLICATE_PRIMARY_KEY,Detected 45 duplicate order_id rows (ORD-10121..ORD-10165) in target table.
+2026-12-26T03:04:15Z,RUN-20261226-03,validate,WARN,PAYMENT_STATUS_NON_SUCCESS,8 payments marked FAILED/PENDING and excluded from settled revenue.
+2026-12-26T03:06:50Z,RUN-20261226-03,reconcile,CRITICAL,RECON_VARIANCE_BREACH,"Order-to-payment reconciliation failed: 18 missing payments, 12 amount mismatches, 9 duplicate payments, 3 orphan payments."
+2026-12-26T03:31:20Z,RUN-20261226-04,extract,INFO,OK,Extracted 120 records from orders_batch_drifted.csv (BATCH-ORD-104).
+2026-12-26T03:32:05Z,RUN-20261226-04,validate,ERROR,SCHEMA_CONTRACT_VIOLATION,Schema drift detected: unit_price renamed to item_unit_price; source_system removed; promo_channel added; quantity/discount types changed to string.
+2026-12-26T03:32:18Z,RUN-20261226-04,validate,HIGH,BATCH_ABORTED_COMPAT,Load halted to prevent silent null injection into unit_price and type coercion failures.
+2026-12-26T04:01:40Z,RUN-20261226-05,validate,WARN,LATE_ARRIVING_RECORDS,24 records carry order_date earlier than last successful watermark 2026-12-25T00:00:00Z.
+2026-12-26T04:03:05Z,RUN-20261226-05,load,WARN,WATERMARK_SKIP_RISK,Loaded 36 current-window rows; 24 late-arriving rows held for controlled backfill.
+2026-12-26T04:33:12Z,RUN-20261226-06,validate,ERROR,DQ_THRESHOLD_EXCEEDED,"Data quality failures 35/500 (7.0%) exceed configured threshold 2.0%: 14 invalid dates, 12 missing/unknown foreign keys, 9 negative quantities."
+2026-12-26T04:36:50Z,RUN-20261226-06,load,WARN,DIRTY_BATCH_LOADED,Pipeline completed technically without blocking; quarantine decision required immediately.

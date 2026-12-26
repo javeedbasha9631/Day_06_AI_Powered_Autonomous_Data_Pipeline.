@@ -1,0 +1,41 @@
+{
+  "contract_name": "northstar_orders_v1",
+  "version": "1.2.0",
+  "primary_key": [
+    "order_id"
+  ],
+  "columns": {
+    "order_id": {
+      "type": "string",
+      "nullable": false
+    },
+    "customer_id": {
+      "type": "string",
+      "nullable": false
+    },
+    "product_id": {
+      "type": "string",
+      "nullable": false
+    },
+    "order_date": {
+      "type": "datetime",
+      "nullable": false
+    },
+    "quantity": {
+      "type": "integer",
+      "nullable": false
+    },
+    "unit_price": {
+      "type": "float",
+      "nullable": false
+    },
+    "discount": {
+      "type": "float",
+      "nullable": true
+    },
+    "source_system": {
+      "type": "string",
+      "nullable": false
+    }
+  }
+}

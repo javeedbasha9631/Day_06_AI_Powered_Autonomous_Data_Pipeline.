@@ -1,0 +1,10 @@
+run_id,rule_name,checked_count,failed_count,status
+RUN-20261226-00,inventory_non_negative,200,0,PASS
+RUN-20261226-01,row_count_match_source_to_target,500,180,FAIL
+RUN-20261226-02,unique_order_id_check,545,45,FAIL
+RUN-20261226-03,payment_order_reconciliation,500,38,FAIL
+RUN-20261226-04,schema_contract_conformance,8,5,FAIL
+RUN-20261226-05,event_watermark_freshness,60,24,WARN
+RUN-20261226-06,valid_order_date,500,14,FAIL
+RUN-20261226-06,valid_foreign_keys,500,12,FAIL
+RUN-20261226-06,positive_quantity,500,9,FAIL
